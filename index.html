@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কিশোরকণ্ঠ - রেজিস্ট্রেশন ফরম ২০২৬</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', 'SolaimanLipi', Arial, sans-serif;
+      background: #d6e4f5;
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      width: 820px;
+      background: #fff;
+      border: 2.5px solid #0d47a1;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      overflow: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(180deg, #1565c0 0%, #0d47a1 100%);
+      color: white;
+      padding: 8px 12px 6px;
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-left, .logo-right {
+      width: 85px;
+      text-align: center;
+    }
+
+    .logo-icon {
+      width: 58px;
+      height: 58px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2px;
+      font-size: 30px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      border: 2px solid #ffeb3b;
+    }
+
+    .logo-text {
+      font-size: 9.5px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    .header-center {
+      flex: 1;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .main-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.35);
+      line-height: 1.1;
+    }
+
+    .main-title .highlight {
+      color: #ffeb3b;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #e65100, #ff9800);
+      color: #fff;
+      padding: 3px 22px;
+      border-radius: 25px;
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 4px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+    }
+
+    .year {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 2px;
+      letter-spacing: 3px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .header-bottom {
+      background: #0a3d91;
+      color: #fff;
+      font-size: 11.5px;
+      padding: 5px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* ===== TITLE BAR ===== */
+    .title-bar {
+      background: #e8f0fe;
+      border-bottom: 2px solid #1565c0;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .left-checks {
+      font-size: 12px;
+      color: #1a237e;
+    }
+
+    .left-checks label {
+      margin-right: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .left-checks input {
+      width: 14px;
+      height: 14px;
+      accent-color: #0d47a1;
+    }
+
+    .form-title {
+      flex: 1;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0d47a1;
+      letter-spacing: 1.5px;
+    }
+
+    .class-checks {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .class-checks label {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .class-checks input {
+      width: 14px;
+      height: 14px;
+      accent-color: #0d47a1;
+    }
+
+    .roll-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0d47a1;
+    }
+
+    .roll-box input {
+      width: 85px;
+      height: 26px;
+      border: 2px solid #1565c0;
+      border-radius: 3px;
+      padding: 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    /* ===== FORM BODY ===== */
+    .form-body {
+      padding: 12px 16px 8px;
+      background: #f0f7ff;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0d47a1;
+      white-space: nowrap;
+      min-width: 155px;
+    }
+
+    .label.sm {
+      min-width: auto;
+      font-size: 13.5px;
+    }
+
+    .input {
+      flex: 1;
+      height: 30px;
+      border: 1.5px solid #90caf9;
+      background: #fff;
+      border-radius: 3px;
+      padding: 0 8px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: #000;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: #1565c0;
+      box-shadow: 0 0 0 2px rgba(21,101,192,0.2);
+    }
+
+    .gender {
+      display: flex;
+      gap: 14px;
+      margin-left: 8px;
+    }
+
+    .gender label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #0d47a1;
+    }
+
+    .gender input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0d47a1;
+    }
+
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .note {
+      font-size: 11.5px;
+      color: #b71c1c;
+      text-align: center;
+      margin: 10px 0 6px;
+      padding: 6px 10px;
+      background: #fff3e0;
+      border: 1px dashed #ff8a65;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .sign-area {
+      display: flex;
+      justify-content: flex-end;
+      margin: 12px 0 6px;
+    }
+
+    .sign-box {
+      text-align: center;
+      width: 170px;
+    }
+
+    .sign-line {
+      border-bottom: 2px solid #333;
+      height: 38px;
+      margin-bottom: 3px;
+    }
+
+    .sign-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0d47a1;
+    }
+
+    /* ===== OFFICE SECTION ===== */
+    .office {
+      background: #e3f2fd;
+      border-top: 2.5px solid #1565c0;
+      padding: 12px 16px 14px;
+    }
+
+    .office-title {
+      background: #0d47a1;
+      color: #fff;
+      text-align: center;
+      padding: 5px 28px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 700;
+      width: fit-content;
+      margin: 0 auto 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+      letter-spacing: 1px;
+    }
+
+    .office .label {
+      min-width: 150px;
+      font-size: 13.5px;
+    }
+
+    .office .input {
+      border: none;
+      border-bottom: 1.8px dotted #5c6bc0;
+      background: transparent;
+      border-radius: 0;
+      height: 28px;
+    }
+
+    /* ===== SUBMIT BUTTON ===== */
+    .submit-area {
+      background: #e8f0fe;
+      padding: 14px 16px 18px;
+      text-align: center;
+      border-top: 1px solid #90caf9;
+    }
+
+    .submit-btn {
+      background: linear-gradient(180deg, #2e7d32, #1b5e20);
+      color: white;
+      border: none;
+      padding: 12px 55px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(27,94,32,0.4);
+      transition: all 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(180deg, #388e3c, #2e7d32);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      background: #9e9e9e;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    .status-msg.success {
+      color: #2e7d32;
+    }
+
+    .status-msg.error {
+      color: #c62828;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .form-container { box-shadow: none; width: 100%; }
+      .submit-area { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <div class="logo-left">
+          <div class="logo-icon">📚</div>
+          <div class="logo-text">কিশোরকণ্ঠ<br>ফাউন্ডেশন</div>
+        </div>
+        <div class="header-center">
+          <div class="main-title">কিশোর<span class="highlight">কণ্ঠ</span></div>
+          <div class="exam-badge">মেধাবৃত্তি পরীক্ষা</div>
+          <div class="year">২০২৬</div>
+        </div>
+        <div class="logo-right">
+          <div class="logo-icon">📖</div>
+          <div class="logo-text">জ্ঞানের আলো<br>সবার জন্য</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-bottom">
+      <div>
+        মাধ্যম: কিশোরকণ্ঠ ফাউন্ডেশন<br>
+        রেফারেন্স নং–DA-3075
+      </div>
+      <div style="text-align:right;">(টিক ✓ চিহ্ন দাও)</div>
+    </div>
+
+    <!-- TITLE BAR -->
+    <div class="title-bar">
+      <div class="left-checks">
+        (টিক ✓ চিহ্ন দাও)<br>
+        <label><input type="checkbox" name="medium" value="স্কুল"> স্কুল</label>
+        <label><input type="checkbox" name="medium" value="মাদ্রাসা"> মাদ্রাসা</label>
+      </div>
+
+      <div class="form-title">রেজিস্ট্রেশন ফরম</div>
+
+      <div class="class-checks">
+        <label><input type="checkbox" name="class" value="৩য়"> ৩য়</label>
+        <label><input type="checkbox" name="class" value="৪র্থ"> ৪র্থ</label>
+        <label><input type="checkbox" name="class" value="৫ম"> ৫ম</label>
+        <label><input type="checkbox" name="class" value="৬ষ্ঠ"> ৬ষ্ঠ</label>
+        <label><input type="checkbox" name="class" value="৭ম"> ৭ম</label>
+        <label><input type="checkbox" name="class" value="৮ম"> ৮ম</label>
+        <label><input type="checkbox" name="class" value="৯ম"> ৯ম</label>
+        <label><input type="checkbox" name="class" value="১০ম"> ১০ম</label>
+        <span>শ্রেণি</span>
+      </div>
+
+      <div class="roll-box">
+        বৃত্তি রোল
+        <input type="text" id="scholarshipRoll" name="scholarshipRoll">
+      </div>
+    </div>
+
+    <!-- FORM BODY -->
+    <form id="regForm">
+      <div class="form-body">
+        <!-- Name + Gender -->
+        <div class="row">
+          <div class="label">পরীক্ষার্থীর নাম (বাংলায়) :</div>
+          <input type="text" class="input" id="nameBn" name="nameBn" required>
+          <div class="gender">
+            <label><input type="checkbox" name="gender" value="ছাত্র"> ছাত্র</label>
+            <label><input type="checkbox" name="gender" value="ছাত্রী"> ছাত্রী</label>
+          </div>
+        </div>
+
+        <!-- English Name -->
+        <div class="row">
+          <div class="label">ইংরেজিতে :</div>
+          <input type="text" class="input" id="nameEn" name="nameEn">
+        </div>
+
+        <!-- Father -->
+        <div class="row">
+          <div class="label">পিতার নাম (বাংলায়) :</div>
+          <input type="text" class="input" id="fatherName" name="fatherName" required>
+        </div>
+
+        <!-- Mother -->
+        <div class="row">
+          <div class="label">মাতার নাম (বাংলায়) :</div>
+          <input type="text" class="input" id="motherName" name="motherName" required>
+        </div>
+
+        <!-- Institution -->
+        <div class="row">
+          <div class="label">শিক্ষা প্রতিষ্ঠান :</div>
+          <input type="text" class="input" id="institution" name="institution" required>
+        </div>
+
+        <!-- Class / Branch / Roll -->
+        <div class="row">
+          <div class="label">শ্রেণি :</div>
+          <input type="text" class="input" id="classText" name="classText" style="max-width:90px;">
+          <div class="label sm">শাখা :</div>
+          <input type="text" class="input" id="branch" name="branch" style="max-width:110px;">
+          <div class="label sm">ক্লাস রোল :</div>
+          <input type="text" class="input" id="classRoll" name="classRoll" style="max-width:110px;">
+        </div>
+
+        <!-- DOB / Religion / Mobile -->
+        <div class="row">
+          <div class="label">জন্ম তারিখ :</div>
+          <input type="text" class="input" id="dob" name="dob" placeholder="দিন/মাস/বছর" style="max-width:130px;">
+          <div class="label sm">ধর্ম :</div>
+          <input type="text" class="input" id="religion" name="religion" style="max-width:100px;">
+          <div class="label sm">মোবাইল :</div>
+          <input type="text" class="input" id="mobile" name="mobile" style="max-width:145px;">
+        </div>
+
+        <!-- Permanent Address -->
+        <div class="row">
+          <div class="label">স্থায়ী ঠিকানা :</div>
+          <div class="group">
+            <span class="label sm">গ্রাম :</span>
+            <input type="text" class="input" id="village" name="village">
+          </div>
+          <div class="group">
+            <span class="label sm">ডাক :</span>
+            <input type="text" class="input" id="postOffice" name="postOffice">
+          </div>
+        </div>
+        <div class="row">
+          <div class="label"></div>
+          <div class="group">
+            <span class="label sm">থানা :</span>
+            <input type="text" class="input" id="thana" name="thana">
+          </div>
+          <div class="group">
+            <span class="label sm">জেলা :</span>
+            <input type="text" class="input" id="district" name="district">
+          </div>
+        </div>
+
+        <!-- Present Address -->
+        <div class="row">
+          <div class="label">বর্তমান ঠিকানা :</div>
+          <input type="text" class="input" id="presentAddress" name="presentAddress">
+        </div>
+
+        <!-- Guardian -->
+        <div class="row">
+          <div class="label">অভিভাবকের নাম :</div>
+          <input type="text" class="input" id="guardianName" name="guardianName">
+          <div class="label sm">সম্পর্ক :</div>
+          <input type="text" class="input" id="relation" name="relation" style="max-width:130px;">
+        </div>
+
+        <!-- Online Mobile -->
+        <div class="row">
+          <div class="label">মোবাইল নাম্বার (অনলাইন) :</div>
+          <input type="text" class="input" id="onlineMobile" name="onlineMobile" style="max-width:230px;">
+        </div>
+
+        <div class="note">
+          (বিঃ দ্রঃ সম্পূর্ণ শিক্ষার্থী পূরণ করবে এবং প্রবেশপত্র গ্রহণের সময় নির্ধারিত ফি পরিশোধের রশিদ প্রদান করতে হবে।)
+        </div>
+
+        <div class="sign-area">
+          <div class="sign-box">
+            <div class="sign-line"></div>
+            <div class="sign-label">ছাত্র/ছাত্রীর স্বাক্ষর</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFICE USE -->
+      <div class="office">
+        <div class="office-title">অফিস কর্তৃক পূরণীয়</div>
+        <div class="row">
+          <div class="label">থানা/অঞ্চলের নাম :</div>
+          <input type="text" class="input" id="officeThana" name="officeThana">
+        </div>
+        <div class="row">
+          <div class="label">থানা/অঞ্চল কোড :</div>
+          <input type="text" class="input" id="officeCode" name="officeCode">
+        </div>
+        <div class="row">
+          <div class="label">ইউনিয়নের নাম :</div>
+          <input type="text" class="input" id="unionName" name="unionName">
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-area">
+        <button type="submit" class="submit-btn" id="submitBtn">সাবমিট করুন</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // ============================================
+    // 🔥 Firebase Configuration
+    // নিচের config তোমার Firebase প্রজেক্টের দিয়ে রিপ্লেস করো
+    // ============================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyCU8C5xU-gpyPL1Hutt1wv-MQ6M75we7v8",
+  authDomain: "ashraful-hacking.firebaseapp.com",
+  projectId: "ashraful-hacking",
+  storageBucket: "ashraful-hacking.firebasestorage.app",
+  messagingSenderId: "269009816085",
+  appId: "1:269009816085:web:1c4a1916ec5ffa46181c1c",
+  measurementId: "G-57EJZVBS93"
+};
+
+    // Firebase Initialize
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // ============================================
+    // Checkbox mutual exclusive logic
+    // ============================================
+    function makeExclusive(name) {
+      document.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
+        cb.addEventListener('change', function () {
+          if (this.checked) {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(other => {
+              if (other !== this) other.checked = false;
+            });
+          }
+        });
+      });
+    }
+    makeExclusive('medium');
+    makeExclusive('class');
+    makeExclusive('gender');
+
+    // ============================================
+    // Form Submit → Save to Firestore
+    // ============================================
+    document.getElementById('regForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('submitBtn');
+      const msg = document.getElementById('statusMsg');
+
+      btn.disabled = true;
+      btn.textContent = 'সেভ হচ্ছে...';
+      msg.textContent = '';
+      msg.className = 'status-msg';
+
+      // Collect all data
+      const getChecked = (name) => {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : '';
+      };
+
+      const data = {
+        medium: getChecked('medium'),
+        classSelected: getChecked('class'),
+        scholarshipRoll: document.getElementById('scholarshipRoll').value.trim(),
+
+        nameBn: document.getElementById('nameBn').value.trim(),
+        gender: getChecked('gender'),
+        nameEn: document.getElementById('nameEn').value.trim(),
+        fatherName: document.getElementById('fatherName').value.trim(),
+        motherName: document.getElementById('motherName').value.trim(),
+        institution: document.getElementById('institution').value.trim(),
+
+        classText: document.getElementById('classText').value.trim(),
+        branch: document.getElementById('branch').value.trim(),
+        classRoll: document.getElementById('classRoll').value.trim(),
+
+        dob: document.getElementById('dob').value.trim(),
+        religion: document.getElementById('religion').value.trim(),
+        mobile: document.getElementById('mobile').value.trim(),
+
+        village: document.getElementById('village').value.trim(),
+        postOffice: document.getElementById('postOffice').value.trim(),
+        thana: document.getElementById('thana').value.trim(),
+        district: document.getElementById('district').value.trim(),
+
+        presentAddress: document.getElementById('presentAddress').value.trim(),
+        guardianName: document.getElementById('guardianName').value.trim(),
+        relation: document.getElementById('relation').value.trim(),
+        onlineMobile: document.getElementById('onlineMobile').value.trim(),
+
+        // Office fields
+        officeThana: document.getElementById('officeThana').value.trim(),
+        officeCode: document.getElementById('officeCode').value.trim(),
+        unionName: document.getElementById('unionName').value.trim(),
+
+        // Meta
+        submittedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        submittedAtLocal: new Date().toLocaleString('bn-BD')
+      };
+
+      try {
+        // Save to Firestore collection "registrations"
+        const docRef = await db.collection('registrations').add(data);
+
+        msg.textContent = `✅ সফলভাবে সেভ হয়েছে! ID: ${docRef.id}`;
+        msg.className = 'status-msg success';
+
+        // Optional: reset form after success
+        // document.getElementById('regForm').reset();
+
+      } catch (error) {
+        console.error('Error saving:', error);
+        msg.textContent = '❌ সেভ করতে সমস্যা হয়েছে: ' + error.message;
+        msg.className = 'status-msg error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'সাবমিট করুন';
+      }
+    });
+
+
+
+
+
+
+  </script>
+
+
+<script>
+/* =========================================
+   📱 MOBILE ZOOM LOCK
+   ফিল্ডে চাপ দিলে হঠাৎ Zoom হবে না
+   ========================================= */
+
+(function () {
+  // Viewport সেটিংস স্থির করা
+  let viewport = document.querySelector('meta[name="viewport"]');
+
+  if (!viewport) {
+    viewport = document.createElement('meta');
+    viewport.name = 'viewport';
+    document.head.appendChild(viewport);
+  }
+
+  viewport.setAttribute(
+    'content',
+    'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no'
+  );
+
+  // সব input / textarea / select এ Auto Zoom বন্ধ রাখার জন্য
+  function lockInputZoom() {
+    document.querySelectorAll('input, textarea, select').forEach(function (field) {
+      field.style.fontSize = '16px';
+    });
+  }
+
+  lockInputZoom();
+
+  // ভবিষ্যতে নতুন field যোগ হলেও কাজ করবে
+  const observer = new MutationObserver(function () {
+    lockInputZoom();
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  // Double tap zoom বন্ধ
+  document.addEventListener('dblclick', function (e) {
+    if (
+      e.target.tagName === 'INPUT' ||
+      e.target.tagName === 'TEXTAREA' ||
+      e.target.tagName === 'SELECT'
+    ) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Pinch zoom বন্ধ রাখার চেষ্টা
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+})();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ==========================================
+     📍 রংপুর উপজেলা → ইউনিয়ন
+     ========================================== */
+
+  const upazilaUnions = {
+
+    "গংগাচড়া": [
+      "বেতগাড়ী",
+      "বড়বিল",
+      "কোলকোন্দ",
+      "লক্ষ্মীটারী",
+      "গংগাচড়া",
+      "গজঘন্টা",
+      "মর্নেয়া",
+      "আলমবিদিতর",
+      "নোহালী"
+    ],
+
+    "পীরগাছা": [
+      "কল্যাণী",
+      "পারুল",
+      "ইটাকুমারী",
+      "অন্নদানগর",
+      "ছাওলা",
+      "তাম্বুলপুর",
+      "পীরগাছা",
+      "কৈকুড়ি",
+      "কান্দি"
+    ],
+
+    "কাউনিয়া": [
+      "টেপামধুপুর",
+      "হারাগাছ",
+      "শহীদবাগ",
+      "কুর্শা",
+      "সারাই",
+      "বালাপাড়া"
+    ],
+
+    "তারাগঞ্জ": [
+      "আলমপুর",
+      "কুর্শা",
+      "ইকরচালী",
+      "হাড়িয়ারকুঠি",
+      "সয়ার"
+    ],
+
+    "বদরগঞ্জ": [
+      "রাধানগর",
+      "গোপীনাথপুর",
+      "রামনাথপুর",
+      "দামোদরপুর",
+      "মধুপুর",
+      "গোপালপুর",
+      "কুতুবপুর",
+      "কালুপাড়া",
+      "বিষ্ণুপুর",
+      "লোহানীপাড়া"
+    ],
+
+    "রংপুর সদর": [
+      "মমিনপুর",
+      "হরিদেবপুর",
+      "চন্দনপাট",
+      "সদ্যপুস্করণী",
+      "খলেয়া"
+    ],
+
+    "মিঠাপুকুর": [
+      "খোড়াগাছ",
+      "রাণীপুকুর",
+      "পায়রাবন্দ",
+      "ভাংনী",
+      "বালারহাট",
+      "কাফ্রিখাল",
+      "লতিবপুর",
+      "চেংমারী",
+      "ময়েনপুর",
+      "বালুয়া মাসিমপুর",
+      "বড়বালা",
+      "মিলনপুর",
+      "গোপালপুর",
+      "দুর্গাপুর",
+      "বড় হযরতপুর",
+      "মির্জাপুর",
+      "ইমাদপুর"
+    ],
+
+    "পীরগঞ্জ": [
+      "চৈত্রকোল",
+      "ভেন্ডাবাড়ী",
+      "বড়দরগা",
+      "কুমেদপুর",
+      "মদনখালী",
+      "টুকুরিয়া",
+      "বড় আলমপুর",
+      "রায়পুর",
+      "পীরগঞ্জ",
+      "শানেরহাট",
+      "পাঁচগাছী",
+      "মিঠিপুর",
+      "রামনাথপুর",
+      "চতরা",
+      "কাবিলপুর"
+    ]
+  };
+
+
+  /* ==========================================
+     উপজেলা = বর্তমান "থানা" ফিল্ড
+     ========================================== */
+
+  const thanaInput = document.getElementById("thana");
+
+  if (thanaInput) {
+
+    const upazilaSelect = document.createElement("select");
+
+    upazilaSelect.id = "thana";
+    upazilaSelect.name = "thana";
+    upazilaSelect.className = thanaInput.className;
+    upazilaSelect.required = false;
+
+    upazilaSelect.innerHTML =
+      '<option value="">উপজেলা নির্বাচন করুন</option>';
+
+    Object.keys(upazilaUnions).forEach(function (upazila) {
+
+      const option = document.createElement("option");
+
+      option.value = upazila;
+      option.textContent = upazila;
+
+      upazilaSelect.appendChild(option);
+    });
+
+    thanaInput.parentNode.replaceChild(upazilaSelect, thanaInput);
+
+    /* থানা লেখা পরিবর্তন করে উপজেলা */
+    const thanaLabel =
+      upazilaSelect.parentElement.querySelector(".label.sm");
+
+    if (thanaLabel) {
+      thanaLabel.textContent = "উপজেলা :";
+    }
+
+
+    /* ==========================================
+       ডাক = ইউনিয়ন
+       ========================================== */
+
+    const postOfficeInput =
+      document.getElementById("postOffice");
+
+    if (postOfficeInput) {
+
+      const unionSelect = document.createElement("select");
+
+      /*
+       * ID postOffice-ই রাখা হয়েছে,
+       * যাতে তোমার বর্তমান Firebase code
+       * পরিবর্তন করতে না হয়।
+       */
+      unionSelect.id = "postOffice";
+      unionSelect.name = "postOffice";
+      unionSelect.className = postOfficeInput.className;
+
+      unionSelect.disabled = true;
+
+      unionSelect.innerHTML =
+        '<option value="">আগে উপজেলা নির্বাচন করুন</option>';
+
+      postOfficeInput.parentNode.replaceChild(
+        unionSelect,
+        postOfficeInput
+      );
+
+
+      /* উপজেলা নির্বাচন করলে ইউনিয়ন দেখাবে */
+
+      upazilaSelect.addEventListener("change", function () {
+
+        const selectedUpazila = this.value;
+
+        unionSelect.innerHTML =
+          '<option value="">ইউনিয়ন নির্বাচন করুন</option>';
+
+        if (!selectedUpazila) {
+
+          unionSelect.disabled = true;
+
+          return;
+        }
+
+
+        upazilaUnions[selectedUpazila].forEach(function (unionName) {
+
+          const option = document.createElement("option");
+
+          option.value = unionName;
+          option.textContent = unionName;
+
+          unionSelect.appendChild(option);
+
+        });
+
+        unionSelect.disabled = false;
+      });
+    }
+  }
+
+
+  /* ==========================================
+     জেলা সবসময় রংপুর
+     ========================================== */
+
+  const districtInput =
+    document.getElementById("district");
+
+  if (districtInput) {
+
+    districtInput.value = "রংপুর";
+
+    districtInput.readOnly = true;
+
+  }
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ==========================================
+     ১. ধর্ম: ইসলাম / হিন্দু / অন্যান্য
+     ========================================== */
+
+  const religionInput = document.getElementById("religion");
+
+  if (religionInput) {
+
+    const religionSelect = document.createElement("select");
+
+    religionSelect.id = "religion";
+    religionSelect.name = "religion";
+    religionSelect.className = religionInput.className;
+
+    religionSelect.innerHTML = `
+      <option value="">ধর্ম নির্বাচন করুন</option>
+      <option value="ইসলাম">ইসলাম</option>
+      <option value="হিন্দু">হিন্দু</option>
+      <option value="অন্যান্য">অন্যান্য</option>
+    `;
+
+    religionInput.parentNode.replaceChild(
+      religionSelect,
+      religionInput
+    );
+  }
+
+
+  /* ==========================================
+     ২. শ্রেণি: তৃতীয় থেকে দশম
+     ========================================== */
+
+  const classTextInput =
+    document.getElementById("classText");
+
+  if (classTextInput) {
+
+    const classSelect =
+      document.createElement("select");
+
+    classSelect.id = "classText";
+    classSelect.name = "classText";
+    classSelect.className =
+      classTextInput.className;
+
+    classSelect.style.maxWidth = "110px";
+
+    classSelect.innerHTML = `
+      <option value="">শ্রেণি</option>
+      <option value="৩য়">৩য়</option>
+      <option value="৪র্থ">৪র্থ</option>
+      <option value="৫ম">৫ম</option>
+      <option value="৬ষ্ঠ">৬ষ্ঠ</option>
+      <option value="৭ম">৭ম</option>
+      <option value="৮ম">৮ম</option>
+      <option value="৯ম">৯ম</option>
+      <option value="১০ম">১০ম</option>
+    `;
+
+    classTextInput.parentNode.replaceChild(
+      classSelect,
+      classTextInput
+    );
+  }
+
+
+  /* ==========================================
+     ৩. অফিস কর্তৃক পূরণীয়
+        থানা/অঞ্চলের নাম + শাখা কোড
+     ========================================== */
+
+  const officeBranches = {
+    "পীরগঞ্জ সদর আদর্শ থানা শাখা": "৭",
+    "পীরগঞ্জ পূর্ব থানা শাখা": "৮",
+    "পীরগঞ্জ পশ্চিম থানা শাখা": "৬",
+
+    "কাউনিয়া পূর্ব থানা শাখা": "৯",
+    "কাউনিয়া পশ্চিম থানা শাখা": "১০",
+
+    "গংগাচড়া পূর্ব থানা শাখা": "১",
+    "গংগাচড়া পশ্চিম থানা শাখা": "২",
+
+    "রংপুর সদর আদর্শ থানা শাখা": "৫",
+    "তারাগঞ্জ থানা শাখা": "৩",
+
+    "রাইটার্স সেন্টার": "২১",
+
+    "মিঠাপুকুর প্রোপার আদর্শ থানা": "১১",
+    "মিঠাপুকুর পূর্ব আদর্শ থানা": "১২",
+    "মিঠাপুকুর পশ্চিম আদর্শ থানা": "১৩",
+    "মিঠাপুকুর দক্ষিণ থানা শাখা": "১৫",
+
+    "পীরগঞ্জ প্রোপার আদর্শ থানা": "১৬",
+    "পীরগঞ্জ দক্ষিণ থানা শাখা": "১৯",
+
+    "মিঠাপুকুর উত্তর থানা শাখা": "১৪",
+
+    "পীরগঞ্জ পূর্ব থানা শাখা": "১৭",
+    "পীরগঞ্জ পশ্চিম থানা শাখা": "১৮",
+
+    "বদরগঞ্জ থানা শাখা": "৪",
+
+    "কম্পন শিল্পী গোষ্ঠী": "২০"
+  };
+
+
+  const officeThana =
+    document.getElementById("officeThana");
+
+  const officeCode =
+    document.getElementById("officeCode");
+
+
+  if (officeThana && officeCode) {
+
+    const branchSelect =
+      document.createElement("select");
+
+    branchSelect.id = "officeThana";
+    branchSelect.name = "officeThana";
+    branchSelect.className =
+      officeThana.className;
+
+    branchSelect.innerHTML =
+      '<option value="">থানা/অঞ্চলের নাম নির্বাচন করুন</option>';
+
+
+    Object.keys(officeBranches).forEach(function (branch) {
+
+      const option =
+        document.createElement("option");
+
+      option.value = branch;
+      option.textContent = branch;
+
+      branchSelect.appendChild(option);
+    });
+
+
+    officeThana.parentNode.replaceChild(
+      branchSelect,
+      officeThana
+    );
+
+
+    /* শাখা নির্বাচন করলে কোড অটোমেটিক */
+    branchSelect.addEventListener(
+      "change",
+      function () {
+
+        const branch = this.value;
+
+        officeCode.value =
+          officeBranches[branch] || "";
+
+      }
+    );
+
+
+    /* কোড সরাসরি পরিবর্তন করা যাবে না */
+    officeCode.readOnly = true;
+  }
+
+});
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const allUnions = [
+    "বেতগাড়ী","বড়বিল","কোলকোন্দ","লক্ষ্মীটারী","গংগাচড়া",
+    "গজঘন্টা","মর্নেয়া","আলমবিদিতর","নোহালী",
+    "কল্যাণী","পারুল","ইটাকুমারী","অন্নদানগর","ছাওলা",
+    "তাম্বুলপুর","পীরগাছা","কৈকুড়ি","কান্দি",
+    "টেপামধুপুর","হারাগাছ","শহীদবাগ","কুর্শা","সারাই","বালাপাড়া",
+    "আলমপুর","ইকরচালী","হাড়িয়ারকুঠি","সয়ার",
+    "রাধানগর","গোপীনাথপুর","রামনাথপুর","দামোদরপুর","মধুপুর",
+    "গোপালপুর","কুতুবপুর","কালুপাড়া","বিষ্ণুপুর","লোহানীপাড়া",
+    "মমিনপুর","হরিদেবপুর","চন্দনপাট","সদ্যপুস্করণী","খলেয়া",
+    "খোড়াগাছ","রাণীপুকুর","পায়রাবন্দ","ভাংনী","বালারহাট",
+    "কাফ্রিখাল","লতিবপুর","চেংমারী","ময়েনপুর","বালুয়া মাসিমপুর",
+    "বড়বালা","মিলনপুর","গোপালপুর","দুর্গাপুর","বড় হযরতপুর",
+    "মির্জাপুর","ইমাদপুর",
+    "চৈত্রকোল","ভেন্ডাবাড়ী","বড়দরগা","কুমেদপুর","মদনখালী",
+    "টুকুরিয়া","বড় আলমপুর","রায়পুর","পীরগঞ্জ","শানেরহাট",
+    "পাঁচগাছী","মিঠিপুর","রামনাথপুর","চতরা","কাবিলপুর"
+  ];
+
+  const oldInput = document.getElementById("unionName");
+
+  if (!oldInput) return;
+
+  /* মূল input-এর জায়গায় Search Box তৈরি */
+  const wrapper = document.createElement("div");
+
+  wrapper.style.position = "relative";
+  wrapper.style.flex = "1";
+
+  const searchInput = document.createElement("input");
+
+  searchInput.type = "text";
+  searchInput.id = "unionName";
+  searchInput.name = "unionName";
+  searchInput.className = oldInput.className;
+  searchInput.placeholder = "ইউনিয়নের নাম লিখুন...";
+  searchInput.autocomplete = "off";
+
+  wrapper.appendChild(searchInput);
+
+  /* Search Result Box */
+  const resultBox = document.createElement("div");
+
+  resultBox.style.position = "absolute";
+  resultBox.style.left = "0";
+  resultBox.style.right = "0";
+  resultBox.style.top = "100%";
+  resultBox.style.background = "#fff";
+  resultBox.style.border = "1px solid #90caf9";
+  resultBox.style.borderRadius = "5px";
+  resultBox.style.maxHeight = "220px";
+  resultBox.style.overflowY = "auto";
+  resultBox.style.zIndex = "9999";
+  resultBox.style.display = "none";
+  resultBox.style.boxShadow = "0 4px 12px rgba(0,0,0,.15)";
+
+  wrapper.appendChild(resultBox);
+
+  oldInput.parentNode.replaceChild(wrapper, oldInput);
+
+
+  /* ==========================================
+     সার্চ
+     ========================================== */
+
+  searchInput.addEventListener("input", function () {
+
+    const keyword = this.value.trim();
+
+    resultBox.innerHTML = "";
+
+    if (!keyword) {
+      resultBox.style.display = "none";
+      return;
+    }
+
+    const results = allUnions.filter(function (union) {
+      return union.includes(keyword);
+    });
+
+    if (results.length === 0) {
+
+      resultBox.innerHTML = `
+        <div style="
+          padding:10px;
+          color:#777;
+          text-align:center;
+        ">
+          কোনো ইউনিয়ন পাওয়া যায়নি
+        </div>
+      `;
+
+      resultBox.style.display = "block";
+      return;
+    }
+
+
+    /* ==========================================
+       পাওয়া ইউনিয়নগুলো দেখানো
+       ========================================== */
+
+    results.forEach(function (unionName) {
+
+      const item = document.createElement("div");
+
+      item.style.padding = "8px 10px";
+      item.style.cursor = "pointer";
+      item.style.borderBottom = "1px solid #eee";
+      item.style.fontSize = "14px";
+      item.style.display = "flex";
+      item.style.alignItems = "center";
+      item.style.gap = "8px";
+
+      /* টিকমার্ক */
+      const tick = document.createElement("span");
+
+      tick.textContent = "✓";
+
+      tick.style.width = "20px";
+      tick.style.height = "20px";
+      tick.style.border = "1px solid #90caf9";
+      tick.style.borderRadius = "50%";
+      tick.style.display = "inline-flex";
+      tick.style.alignItems = "center";
+      tick.style.justifyContent = "center";
+      tick.style.color = "#fff";
+      tick.style.background = "#fff";
+      tick.style.fontSize = "13px";
+      tick.style.fontWeight = "bold";
+
+      item.appendChild(tick);
+
+      const text = document.createElement("span");
+
+      text.textContent = unionName;
+
+      item.appendChild(text);
+
+
+      /* Hover */
+      item.addEventListener("mouseenter", function () {
+        item.style.background = "#e8f0fe";
+      });
+
+      item.addEventListener("mouseleave", function () {
+        item.style.background = "#fff";
+      });
+
+
+      /* ==========================================
+         ইউনিয়নে ক্লিক করলে ✓ টিক হবে
+         ========================================== */
+
+      item.addEventListener("click", function () {
+
+        searchInput.value = unionName;
+
+        tick.style.background = "#0d47a1";
+        tick.style.borderColor = "#0d47a1";
+
+        resultBox.style.display = "none";
+
+      });
+
+
+      resultBox.appendChild(item);
+
+    });
+
+    resultBox.style.display = "block";
+
+  });
+
+
+  /* বাইরে ক্লিক করলে বন্ধ */
+  document.addEventListener("click", function (e) {
+
+    if (!wrapper.contains(e.target)) {
+      resultBox.style.display = "none";
+    }
+
+  });
+
+});
+</script>
+
+
+
+
+<script>
+(function () {
+
+  const form = document.getElementById("regForm");
+  const msg = document.getElementById("statusMsg");
+
+  if (!form || !msg) return;
+
+  const observer = new MutationObserver(function () {
+
+    if (
+      msg.classList.contains("success") &&
+      msg.textContent.includes("সফলভাবে")
+    ) {
+
+      /* =========================
+         সফল হওয়ার পর পুরো ফর্ম Reset
+         ========================= */
+
+      form.reset();
+
+      /* সব input খালি */
+      form.querySelectorAll("input").forEach(function (input) {
+
+        if (
+          input.type === "checkbox" ||
+          input.type === "radio"
+        ) {
+          input.checked = false;
+        } else {
+          input.value = "";
+        }
+
+      });
+
+      /* সব select প্রথম অপশনে */
+      form.querySelectorAll("select").forEach(function (select) {
+        select.selectedIndex = 0;
+      });
+
+      /* textarea থাকলে */
+      form.querySelectorAll("textarea").forEach(function (textarea) {
+        textarea.value = "";
+      });
+
+      /* Current address-এর manual state থাকলে reset */
+      const presentAddress =
+        document.getElementById("presentAddress");
+
+      if (presentAddress) {
+        presentAddress.dataset.manual = "false";
+      }
+
+      /* Status message কিছুক্ষণ থাকবে */
+      setTimeout(function () {
+        msg.textContent = "";
+        msg.className = "status-msg";
+      }, 3000);
+
+    }
+
+  });
+
+
+  observer.observe(msg, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true
+  });
+
+})();
+</script>
+
+
+<style>
+/* ===== SUCCESS ANIMATION ===== */
+
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 30, 80, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  backdrop-filter: blur(5px);
+}
+
+.success-overlay.show {
+  display: flex;
+  animation: overlayIn .3s ease;
+}
+
+.success-card {
+  width: min(90%, 390px);
+  background: #fff;
+  border-radius: 22px;
+  padding: 32px 22px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
+  animation: successPop .55s cubic-bezier(.17,.89,.32,1.3);
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #2e7d32;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: bold;
+  animation: iconPop .6s ease;
+  box-shadow: 0 8px 25px rgba(46,125,50,.35);
+}
+
+.success-title {
+  color: #0d47a1;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.success-text {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.success-stars {
+  font-size: 22px;
+  margin-top: 15px;
+  animation: stars 1s ease infinite alternate;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes successPop {
+  from {
+    opacity: 0;
+    transform: scale(.65) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes iconPop {
+  0% { transform: scale(0) rotate(-45deg); }
+  70% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes stars {
+  from { transform: scale(.95); }
+  to { transform: scale(1.08); }
+}
+</style>
+
+
+<!-- SUCCESS POPUP -->
+<div class="success-overlay" id="successOverlay">
+
+  <div class="success-card">
+
+    <div class="success-icon">
+      ✓
+    </div>
+
+    <div class="success-title">
+      আবেদন সম্পন্ন হয়েছে!
+    </div>
+
+    <div class="success-text">
+      আপনার রেজিস্ট্রেশন সফলভাবে জমা হয়েছে।<br>
+      ধন্যবাদ 😊
+    </div>
+
+    <div class="success-stars">
+      🎉 ✨ 🎊
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+(function () {
+
+  const form =
+    document.getElementById("regForm");
+
+  const successOverlay =
+    document.getElementById("successOverlay");
+
+  const statusMsg =
+    document.getElementById("statusMsg");
+
+
+  if (!form || !successOverlay || !statusMsg) {
+    return;
+  }
+
+
+  /* =========================================
+     SUCCESS SOUND
+     ========================================= */
+
+  function playSuccessSound() {
+
+    try {
+
+      const AudioContext =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+      if (!AudioContext) return;
+
+      const audio =
+        new AudioContext();
+
+      const now =
+        audio.currentTime;
+
+
+      function beep(
+        frequency,
+        start,
+        duration
+      ) {
+
+        const oscillator =
+          audio.createOscillator();
+
+        const gain =
+          audio.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value =
+          frequency;
+
+        gain.gain.setValueAtTime(
+          0.0001,
+          now + start
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.22,
+          now + start + 0.02
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          now + start + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start(
+          now + start
+        );
+
+        oscillator.stop(
+          now + start + duration
+        );
+      }
+
+
+      // সুন্দর Success tone
+      beep(523.25, 0, 0.16);
+      beep(659.25, 0.12, 0.16);
+      beep(783.99, 0.24, 0.25);
+
+
+    } catch (error) {
+
+      console.log(
+        "Success sound unavailable"
+      );
+
+    }
+
+  }
+
+
+  /* =========================================
+     SUCCESS DETECT
+     ========================================= */
+
+  const observer =
+    new MutationObserver(function () {
+
+      const text =
+        statusMsg.textContent || "";
+
+
+      if (
+        statusMsg.classList.contains("success") &&
+        text.includes("সফলভাবে")
+      ) {
+
+        /* Success sound */
+        playSuccessSound();
+
+
+        /* Animation দেখাও */
+        successOverlay.classList.add(
+          "show"
+        );
+
+
+        /*
+         * Form খালি করবে
+         * কিন্তু success message
+         * দেখানোর পর
+         */
+
+        setTimeout(function () {
+
+          form.reset();
+
+          form.querySelectorAll(
+            'input[type="checkbox"], input[type="radio"]'
+          ).forEach(function (input) {
+
+            input.checked = false;
+
+          });
+
+        }, 400);
+
+
+        /*
+         * ৪ সেকেন্ড পর popup বন্ধ
+         */
+
+        setTimeout(function () {
+
+          successOverlay.classList.remove(
+            "show"
+          );
+
+          statusMsg.textContent = "";
+          statusMsg.className =
+            "status-msg";
+
+        }, 4000);
+
+      }
+
+    });
+
+
+  observer.observe(
+    statusMsg,
+    {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true
+    }
+  );
+
+
+})();
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const village = document.getElementById("village");
+  const union = document.getElementById("postOffice");
+  const upazila = document.getElementById("thana");
+  const district = document.getElementById("district");
+  const presentAddress = document.getElementById("presentAddress");
+
+  if (!village || !union || !upazila || !district || !presentAddress) {
+    return;
+  }
+
+  function updatePresentAddress() {
+
+    const villageValue = village.value.trim();
+    const unionValue = union.value.trim();
+    const upazilaValue = upazila.value.trim();
+    const districtValue = district.value.trim();
+
+    const parts = [
+      villageValue,
+      unionValue,
+      upazilaValue,
+      districtValue
+    ].filter(Boolean);
+
+    /*
+      ব্যবহারকারী যদি বর্তমান ঠিকানা নিজে পরিবর্তন করে থাকে,
+      তাহলে সেটি আর অটোমেটিকভাবে পরিবর্তন করা হবে না।
+    */
+    if (
+      presentAddress.dataset.manual === "true"
+    ) {
+      return;
+    }
+
+    presentAddress.value = parts.join(", ");
+  }
+
+
+  /* স্থায়ী ঠিকানার যেকোনো তথ্য পরিবর্তন হলে
+     বর্তমান ঠিকানা আপডেট হবে */
+
+  village.addEventListener("input", function () {
+    presentAddress.dataset.manual = "false";
+    updatePresentAddress();
+  });
+
+  union.addEventListener("change", function () {
+    presentAddress.dataset.manual = "false";
+    updatePresentAddress();
+  });
+
+  upazila.addEventListener("change", function () {
+    presentAddress.dataset.manual = "false";
+    updatePresentAddress();
+  });
+
+  district.addEventListener("input", function () {
+    presentAddress.dataset.manual = "false";
+    updatePresentAddress();
+  });
+
+
+  /* বর্তমান ঠিকানা নিজে লিখলে Manual Mode */
+
+  presentAddress.addEventListener("input", function () {
+
+    presentAddress.dataset.manual = "true";
+
+  });
+
+
+  /* প্রথমবার লোড হওয়ার সময় */
+
+  presentAddress.dataset.manual = "false";
+
+  updatePresentAddress();
+
+});
+</script>
+
+
+
+
+
+</body>
+</html>
